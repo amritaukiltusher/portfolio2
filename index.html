@@ -267,9 +267,40 @@ section{position:relative;padding:100px 0}
 .slider-dots button.active{width:30px;background:var(--grad)}
 .slider.single .slider-btn,.slider.single .slider-dots{display:none}
 
+/* Atonomy */
+.atonomy{background:var(--bg-2)}
+.atn-card{max-width:980px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);background:#fff;border:1px solid var(--line)}
+.atn-art{position:relative;min-height:440px;display:flex;align-items:center;justify-content:center;overflow:hidden;background:radial-gradient(circle at 50% 42%,#134e5e 0,#0f1c3f 55%,#0a0e24 100%)}
+.atn-art::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.06) 1px,transparent 1px);background-size:34px 34px;-webkit-mask-image:radial-gradient(circle at 50% 50%,#000 20%,transparent 75%);mask-image:radial-gradient(circle at 50% 50%,#000 20%,transparent 75%)}
+.atn-art::after{content:"";position:absolute;left:0;right:0;height:3px;top:0;background:linear-gradient(90deg,transparent,#5eead4,transparent);box-shadow:0 0 18px 4px rgba(94,234,212,.5);animation:scan 4.5s ease-in-out infinite}
+@keyframes scan{0%,100%{top:8%}50%{top:92%}}
+.atn-art .chip{position:absolute;top:22px;left:22px;z-index:2;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.3);color:#fff;font-size:.78rem;font-weight:600;padding:6px 14px;border-radius:999px;backdrop-filter:blur(6px)}
+.atn-icon{position:relative;z-index:1;width:min(250px,60%);height:auto;filter:drop-shadow(0 0 22px rgba(94,234,212,.35));animation:float 5s ease-in-out infinite}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+.atn-icon .heart{transform-box:fill-box;transform-origin:center;animation:beat 1.1s ease-in-out infinite}
+@keyframes beat{0%,100%{transform:scale(1)}15%{transform:scale(1.22)}30%{transform:scale(1)}45%{transform:scale(1.14)}}
+.atn-icon .pulse{stroke-dasharray:160;stroke-dashoffset:160;animation:ecg 2.4s linear infinite}
+@keyframes ecg{to{stroke-dashoffset:-160}}
+.atn-icon .ring{stroke-dasharray:3 7}
+.atn-tag{position:absolute;z-index:2;font-size:.72rem;font-weight:600;letter-spacing:.04em;color:#d7fff7;background:rgba(94,234,212,.12);border:1px solid rgba(94,234,212,.4);padding:5px 12px;border-radius:999px;backdrop-filter:blur(4px);animation:float 6s ease-in-out infinite}
+.atn-tag.t1{top:26%;right:8%;animation-delay:-1s}
+.atn-tag.t2{top:48%;left:7%;animation-delay:-2.5s}
+.atn-tag.t3{top:68%;right:9%;animation-delay:-4s}
+.atn-tag.t4{bottom:12%;left:10%;animation-delay:-3s}
+.atn-body{padding:44px 40px;display:flex;flex-direction:column;justify-content:center}
+.atn-body h3{font-size:2rem;margin-bottom:10px}
+.atn-body>p{color:var(--muted);margin-bottom:16px}
+.atn-points{list-style:none;margin:0 0 20px;padding:0;display:grid;gap:10px}
+.atn-points li{position:relative;padding-left:26px;color:var(--muted);font-size:.92rem;line-height:1.55}
+.atn-points li::before{content:"";position:absolute;left:0;top:.5em;width:10px;height:10px;border-radius:50%;background:var(--grad)}
+.atn-points b{color:var(--ink)}
+
 @media(max-width:900px){
   .slide{grid-template-columns:1fr}
   .slide-art{min-height:240px}
+  .atn-card{grid-template-columns:1fr}
+  .atn-art{min-height:320px}
+  .atn-body{padding:32px 24px}
   .slider-btn.prev{left:8px}.slider-btn.next{right:8px}
   .burger{display:block}
   .nav-links{position:fixed;top:0;right:-100%;width:min(300px,80%);height:100vh;background:#fff;flex-direction:column;padding:100px 34px;gap:24px;box-shadow:-10px 0 40px rgba(0,0,0,.12);transition:.4s}
@@ -306,6 +337,7 @@ section{position:relative;padding:100px 0}
       <li><a href="#services">Services</a></li>
       <li><a href="#experience">Experience</a></li>
       <li><a href="#games">Games</a></li>
+      <li><a href="#atonomy">Atonomy</a></li>
       <li><a href="#contact">Contact</a></li>
     </ul>
     <button class="burger" id="burger" aria-label="Menu"><span></span><span></span><span></span></button>
@@ -464,30 +496,66 @@ section{position:relative;padding:100px 0}
             </div>
           </article>
 
-          <article class="slide" aria-roledescription="slide" aria-label="Atonomy">
-            <div class="slide-art" aria-hidden="true">
-              <span class="chip">3D Web App</span>
-              <span class="sun"></span>
-              <span class="vehicle">🫀</span>
-              <span class="road"></span>
-            </div>
-            <div class="slide-body">
-              <h3>Atonomy</h3>
-              <p>An interactive 3D human anatomy explorer in the browser. Explore skin, muscles, skeleton, organs, vessels and nerves, or try Live Scan mode with your webcam. Educational use only.</p>
-              <div class="tags">
-                <span>WebGL</span><span>WebAssembly</span><span>MediaPipe</span><span>3D</span>
-              </div>
-              <div class="slide-cta">
-                <a class="btn btn-primary" href="https://amritaukiltusher-a11y.github.io/Atonomy/" target="_blank" rel="noopener">Open Atonomy ↗</a>
-              </div>
-            </div>
-          </article>
-
         </div>
       </div>
       <button class="slider-btn next" id="gNext" aria-label="Next game">›</button>
       <div class="slider-dots" id="gDots"></div>
     </div>
+  </div>
+</section>
+
+<!-- Atonomy -->
+<section id="atonomy" class="atonomy">
+  <div class="container">
+    <div class="section-header reveal">
+      <p class="section-label">Atonomy</p>
+      <h2 class="section-title">Explore the body in <span class="gradient-text">3D.</span></h2>
+      <p class="section-desc">Another project I built: an interactive anatomy explorer that runs right in your browser.</p>
+    </div>
+
+    <article class="atn-card reveal" aria-label="Atonomy">
+      <div class="atn-art" aria-hidden="true">
+        <span class="chip">3D Web App</span>
+        <span class="atn-tag t1">Skeleton</span>
+        <span class="atn-tag t2">Muscles</span>
+        <span class="atn-tag t3">Organs</span>
+        <span class="atn-tag t4">Nerves</span>
+        <svg class="atn-icon" viewBox="-6 -4 132 148" fill="none" stroke-linecap="round" stroke-linejoin="round">
+          <defs>
+            <linearGradient id="atnG" gradientUnits="userSpaceOnUse" x1="10" y1="10" x2="110" y2="130">
+              <stop offset="0" stop-color="#5eead4"/>
+              <stop offset=".55" stop-color="#a5b4fc"/>
+              <stop offset="1" stop-color="#f9a8d4"/>
+            </linearGradient>
+          </defs>
+          <circle class="ring" cx="60" cy="70" r="62" stroke="url(#atnG)" stroke-width="1.5" opacity=".35"/>
+          <circle cx="60" cy="26" r="12" stroke="url(#atnG)" stroke-width="3"/>
+          <path d="M55 38v6M65 38v6" stroke="url(#atnG)" stroke-width="3"/>
+          <path d="M38 52c6-6 14-8 22-8s16 2 22 8" stroke="url(#atnG)" stroke-width="3"/>
+          <path d="M60 44v58" stroke="url(#atnG)" stroke-width="3"/>
+          <path d="M60 58c-12 0-20 4-22 10M60 58c12 0 20 4 22 10M60 70c-11 0-18 3-20 9M60 70c11 0 18 3 20 9M60 82c-9 0-15 2-17 7M60 82c9 0 15 2 17 7" stroke="url(#atnG)" stroke-width="2.5"/>
+          <path d="M42 100c4 6 10 8 18 8s14-2 18-8" stroke="url(#atnG)" stroke-width="3"/>
+          <path class="heart" d="M72 66c-3-5-9-3-9 2 0 5 9 10 9 10s9-5 9-10c0-5-6-7-9-2z" fill="#f472b6" stroke="none"/>
+          <path class="pulse" d="M14 122h26l6-12 8 22 8-16 6 6h38" stroke="#5eead4" stroke-width="2.5"/>
+        </svg>
+      </div>
+      <div class="atn-body">
+        <h3>Atonomy</h3>
+        <p>An interactive 3D human anatomy explorer. Switch between male and female models and look through skin, muscles, skeleton, organs, vessels and nerves, with more than 130 named structures.</p>
+        <ul class="atn-points">
+          <li><b>Live Scan</b> uses your webcam to overlay a skull, brain, jaw, eyes and hand bones that follow your movement</li>
+          <li><b>Private</b> because video is processed on your device and never uploaded</li>
+          <li><b>Educational use only</b>, not for diagnosis or medical decisions</li>
+        </ul>
+        <div class="tags">
+          <span>WebGL</span><span>WebAssembly</span><span>MediaPipe</span><span>3D</span>
+        </div>
+        <div class="slide-cta">
+          <a class="btn btn-primary" href="https://amritaukiltusher-a11y.github.io/Atonomy/" target="_blank" rel="noopener">Open Atonomy ↗</a>
+          <a class="btn btn-outline" href="https://github.com/amritaukiltusher-a11y/Atonomy" target="_blank" rel="noopener">View Source</a>
+        </div>
+      </div>
+    </article>
   </div>
 </section>
 
