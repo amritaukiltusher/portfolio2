@@ -509,6 +509,19 @@ html.loading{overflow:hidden}
   .nav-links{background:#0b0f08;border-bottom:1px solid rgba(198,255,26,.2)}
 }
 @media(max-width:820px){.nav-links a{border-bottom-color:rgba(255,255,255,.12)}}
+
+/* Proud moments */
+.frame.wide{grid-template-columns:minmax(0,1fr);gap:40px}
+.frame.wide .frame-head{position:static;text-align:center}
+.frame.wide .frame-head p{margin:0 auto;max-width:46ch}
+.frame.wide h2::after{margin:14px auto 0;transform-origin:center}
+.moments{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;width:min(980px,100%);margin:0 auto;padding-bottom:36px}
+.moment{margin:0}
+.moment:nth-child(2){margin-top:40px}
+.moment:nth-child(3){margin-top:-12px}
+.moment img{width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;border-radius:20px;border:1px solid var(--rule);box-shadow:0 22px 40px -26px rgba(11,15,8,.55);transition:transform .45s cubic-bezier(.2,.8,.2,1),box-shadow .45s}
+.moment:hover img{transform:translateY(-10px) rotate(-.8deg);box-shadow:0 0 0 3px var(--hl),0 28px 46px -24px rgba(11,15,8,.6)}
+@media(max-width:700px){.moments{grid-template-columns:minmax(0,1fr);width:min(340px,100%)}.moment:nth-child(n){margin-top:0}}
 @media(prefers-reduced-motion:reduce){
   .loader,.net,.cur{display:none!important}
   .progress{transition:none}
@@ -538,6 +551,7 @@ html.loading{overflow:hidden}
       <li><a href="#about">About</a></li>
       <li><a href="#services">Services</a></li>
       <li><a href="#experience">Experience</a></li>
+      <li><a href="#certificates">Certificates</a></li>
       <li><a href="#games">Games</a></li>
       <li><a href="#atonomy">Atonomy</a></li>
       <li><a href="#contact">Contact</a></li>
@@ -629,6 +643,20 @@ html.loading{overflow:hidden}
         <small>Education</small>
         <div><h3>BSc in Mathematics</h3><p>Academic background in Mathematics, strengthening analytical thinking, logical reasoning, and problem-solving skills.</p></div>
       </div>
+    </div>
+  </div>
+</section>
+
+<section id="certificates" class="block">
+  <div class="wrap frame wide">
+    <div class="frame-head">
+      <h2>Proud moments.</h2>
+      <p>Certificate handover at e-Learning &amp; Earning Ltd.</p>
+    </div>
+    <div class="moments">
+      <figure class="moment"><img loading="lazy" src="cert-1.webp" alt="Receiving a certificate at e-Learning &amp; Earning Ltd." width="900" height="1200"></figure>
+      <figure class="moment"><img loading="lazy" src="cert-2.webp" alt="Certificate handover at e-Learning &amp; Earning Ltd." width="900" height="1200"></figure>
+      <figure class="moment"><img loading="lazy" src="cert-3.webp" alt="Holding a training certificate at e-Learning &amp; Earning Ltd." width="900" height="1200"></figure>
     </div>
   </div>
 </section>
@@ -812,7 +840,7 @@ document.getElementById('contactForm').addEventListener('submit', e => {
 // Motion: reveal on scroll, counters, photo tilt
 (() => {
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const targets = document.querySelectorAll('.frame-head, .group, .facts div, .sheet tbody tr, .row, .slider, .atn-card, .c-list li, .form-card, .about-text p');
+  const targets = document.querySelectorAll('.frame-head, .group, .facts div, .sheet tbody tr, .row, .moment, .slider, .atn-card, .c-list li, .form-card, .about-text p');
   const sib = new Map();
   targets.forEach(el => { el.classList.add('rv'); const k = el.parentElement, n = sib.get(k) || 0; sib.set(k, n + 1); el.style.setProperty('--d', (n % 5) * 0.08 + 's'); });
   const count = el => {
